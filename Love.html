@@ -1,0 +1,122 @@
+# Love-texting-
+Just a love texting website 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love</title>
+
+<style>
+:root {
+  --pink1: #ffd1dc;
+  --pink2: #ffb6c1;
+  --pink3: #ff6f91;
+  --pink4: #ff4f7b;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, var(--pink1), var(--pink2));
+  overflow: hidden;
+  font-family: 'Arial', sans-serif;
+}
+
+/* إضاءة ناعمة */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.25), transparent 60%);
+  pointer-events: none;
+}
+
+/* عنوان */
+h1 {
+  text-align: center;
+  margin-top: 40px;
+  color: var(--pink4);
+  font-weight: 300;
+  letter-spacing: 3px;
+}
+
+/* زر */
+#button {
+  width: 200px;
+  height: 200px;
+  background: var(--pink3);
+  border-radius: 50%;
+  margin: 120px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow:
+    0 0 25px rgba(255,105,180,0.7),
+    inset 0 0 20px rgba(255,255,255,0.25);
+  transition: transform 0.2s ease;
+}
+
+#button:active {
+  transform: scale(0.9);
+}
+
+/* نصوص الحب */
+.love-text {
+  position: absolute;
+  color: var(--pink4);
+  font-size: 15px;
+  opacity: 0;
+  animation: float 5s linear forwards;
+  white-space: nowrap;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 0.9; }
+  100% { transform: translateY(-180px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>LOVE</h1>
+
+<div id="button">MAKE LOVE</div>
+
+<audio id="sound">
+  <source src="https://assets.mixkit.co/sfx/preview/mixkit-soft-bell-2019.mp3">
+</audio>
+
+<script>
+const text = "AYMEN Y7EB CYRIN";
+const button = document.getElementById("button");
+const sound = document.getElementById("sound");
+
+/* زر */
+button.addEventListener("click", () => {
+  button.style.transform = "scale(0.92)";
+  setTimeout(() => button.style.transform = "scale(1)", 200);
+  sound.play().catch(()=>{});
+});
+
+/* نصوص متحركة */
+setInterval(() => {
+  const span = document.createElement("div");
+  span.className = "love-text";
+  span.textContent = text;
+  span.style.left = Math.random() * (window.innerWidth - 200) + "px";
+  span.style.top = Math.random() * window.innerHeight + "px";
+  document.body.appendChild(span);
+
+  setTimeout(() => span.remove(), 5000);
+}, 500);
+</script>
+
+</body>
+</html>
